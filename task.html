@@ -1,0 +1,501 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daraz - Online Shopping</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .top-header {
+            background-color: #f85606;
+            color: white;
+            padding: 8px 30px;
+            text-align: right;
+            font-size: 14px;
+        }
+        .top-header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .header {
+            background-color: #f85606;
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            gap: 25px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            width: 150px;
+        }
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 650px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+        .search-box button {
+            width: 60px;
+            border: none;
+            background-color: #ffe1d2;
+            color: #f85606;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .account {
+            color: white;
+            text-align: center;
+        }
+        .account a {
+            color: white;
+            text-decoration: none;
+            margin: 5px;
+        }
+        .cart {
+            color: white;
+            font-size: 25px;
+        }
+        .categories {
+            background-color: white;
+            padding: 15px 40px;
+        }
+        .categories h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .category-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .category {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .category:hover {
+            background-color: #f85606;
+            color: white;
+        }
+         .banner {
+            margin: 20px 40px;
+            height: 250px;
+            background-color: #ddd;
+            /* Yaha pr background ki photo lagy gi*/
+            background-image: url("https://img.magnific.com/free-photo/3d-rendering-cartoon-shopping-cart_23-2151680650.jpg?semt=ais_hybrid&w=740&q=80");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding-left: 40px;
+        }
+        .banner-text {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 20px;
+            width: 300px;
+        }
+        .banner-text h1 {
+            margin-top: 0;
+        }
+        .section {
+            margin: 20px 40px;
+        }
+        .section-title {
+            background-color: white;
+            padding: 15px;
+            border-bottom: 2px solid #f85606;
+        }
+        .section-title h2 {
+            margin: 0;
+            color: #333;
+        }
+        .products {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+       .product {
+            background-color: white;
+            width: 200px;
+            padding: 10px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .product:hover {
+            box-shadow: 0 2px 8px #aaa;
+            transform: scale(1.02);
+        }
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background-color: #eeeeee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            text-align: center;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product h3 {
+            font-size: 16px;
+            font-weight: normal;
+            margin: 10px 0;
+        }
+        .price {
+            color: #f85606;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .discount {
+            color: #555;
+            font-size: 13px;
+        }
+        .rating {
+            color: #f85606;
+            margin-top: 8px;
+        }
+        .add-cart {
+            width: 100%;
+            margin-top: 10px;
+            padding: 9px;
+            background-color: #f85606;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .add-cart:hover {
+            background-color: #d94300;
+        }
+        .just-for-you {
+            margin-top: 30px;
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-box {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+        .footer-box h3 {
+            color: #f85606;
+        }
+        .footer-box p {
+            font-size: 14px;
+            color: #ccc;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+
+            .header {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .products {
+                justify-content: center;
+            }
+
+            .banner {
+                margin: 15px;
+            }
+
+            .section {
+                margin: 15px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        <a href="#">SAVE MORE ON APP</a>
+        <a href="#">SELL ON DARAZ</a>
+        <a href="#">HELP & SUPPORT</a>
+        <a href="#">LOGIN</a>
+        <a href="#">SIGN UP</a>
+    </div>
+    <div class="header">
+        <div class="logo">
+            Daraz
+        </div>
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search in Daraz">
+            <button onclick="searchProduct()">🔍</button>
+        </div>
+        <div class="account">
+            <a href="#">Login</a> |
+            <a href="#">Sign Up</a>
+        </div>
+        <div class="cart">🛒</div>
+    </div>
+    <div class="categories">
+        <h2>Categories</h2>
+        <div class="category-list">
+            <div class="category">📱 Mobiles</div>
+            <div class="category">💻 Electronics</div>
+            <div class="category">👕 Fashion</div>
+            <div class="category">🏠 Home & Living</div>
+            <div class="category">💄 Beauty</div>
+            <div class="category">🧸 Toys</div>
+            <div class="category">👟 Shoes</div>
+            <div class="category">🎮 Gaming</div>
+        </div>
+    </div>
+    <div class="banner">
+        <div class="banner-text">
+            <h1>Big Shopping Sale</h1>
+            <p>Find amazing products at great prices.</p>
+            <button onclick="shopNow()">Shop Now</button>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-title">
+            <h2>Flash Sale</h2>
+        </div>
+        <div class="products">
+            <div class="product" onclick="productClicked('Smart Watch')">
+                <div class="product-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStq6_alRG74BA3zXBNkBJ633iFeImvsl9XH8evq9UAzYJnlSmK1R-KK344&s=10"
+                        alt="Smart Watch">
+                </div>
+                <h3>Smart Apple Watch</h3>
+                <div class="price">Rs. 1,499</div>
+                <span class="old-price">Rs. 2,500</span>
+                <span class="discount">-40%</span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Wireless Headphones')">
+                <div class="product-image">
+                    <img  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4dHlaN02TySsAqdlx2ge-QimzwC1IJjm0IlynxJRkpQ&s=10"
+                        alt="Wireless Headphones" >
+                </div>
+                <h3>Wireless Headphones</h3>
+                <div class="price">Rs. 2,199</div>
+                <span class="old-price">Rs. 3,500</span>
+                <span class="discount">-37%</span>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Men T Shirt')">
+                <div class="product-image">
+                    <img
+                        src="https://5.imimg.com/data5/SELLER/Default/2023/12/367680764/KH/XH/OV/21769540/naruto-nagato-pain-design-round-neck-tshirt-500x500.jpg"
+                        alt="Men T Shirt"
+                    >
+                </div>
+                <h3>Men T-Shirt</h3>
+                <div class="price"> Rs. 799</div>
+                <span class="old-price">Rs. 1,200</span>
+                <span class="discount">-34%</span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Mobile Phone')">
+                <div class="product-image">
+                    <img
+                        src="https://i.ytimg.com/vi/3yYDIhlNe-w/sddefault.jpg"
+                        alt="Mobile Phone"
+                    >
+                </div>
+                <h3>Mobile Phone</h3>
+                <div class="price">Rs. 25,999</div>
+                <span class="old-price">Rs. 30,000</span>
+                <span class="discount">-13%</span>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Bluetooth Speaker')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjybf_uCCojUFfQNxNGk6WO7ETwRzHy8snT3E-hZhVTkkKSk3xdf4eGG8&s=10"
+                        alt="Bluetooth Speaker"
+                    >
+                </div>
+                <h3>Bluetooth Speaker</h3>
+                <div class="price">Rs. 1,299</div>
+                <span class="old-price">Rs. 2,000</span>
+                <span class="discount">-35%</span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    <div class="section just-for-you">
+        <div class="section-title">
+            <h2>Just For You</h2>
+        </div>
+        <div class="products">
+            <div class="product" onclick="productClicked('Ladies Hand Bag')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKgh8c9hO2_vjNefdBmmk5-AdjnC3L8_mx_xnJ-cERvsbOzaVp3UEHxcDa&s=10"
+                        alt="Ladies Hand Bag"
+                    >
+                </div>
+                <h3>Ladies Hand Bag</h3>
+                <div class="price">Rs. 1,599</div>
+                <span class="old-price">Rs. 2,500</span>
+                <span class="discount">-36%</span>
+                <div class="rating"> ⭐⭐⭐⭐☆ </div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Running Shoes')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUcapQ4NtqlZIVqZjS8vhfqJwznbUmycu-DN0yjmmUhLC-aVkyRD-Q6LT2&s=10"
+                        alt="Running Shoes"
+                    >
+                </div>
+                <h3>Running Shoes</h3>
+                <div class="price">Rs. 2,499</div>
+                <span class="old-price">Rs. 3,500</span>
+                <span class="discount">-29%</span>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Gaming Mouse')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsjKqu5WIF4_eu3tfspWZ73LKk9xd5ySDn_U4Ar6Bu0WaoMBvXLEbjyAn3&s=10"
+                        alt="Gaming Mouse"
+                    >
+                </div>
+                <h3>Gaming Mouse</h3>
+                <div class="price">Rs. 999</div>
+                <span class="old-price">Rs. 1,500</span>
+                <span class="discount">-33% </span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('Power Bank')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0kcv4OlQUMpDaeUd5omZ2NaNw9MFqn5gB1lM_wZa55Q&s=10"
+                        alt="Power Bank"
+                    >
+                </div>
+                <h3>Power Bank</h3>
+                <div class="price">Rs. 1,799</div>
+                <span class="old-price">Rs. 2,500</span>
+                <span class="discount">-28%</span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+            <div class="product" onclick="productClicked('LED Light')">
+                <div class="product-image">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbldyUwc-h4l0CFnGTDPCjsIdz2l9IJYrH_MMfbqJjzhPUK1u1w3EPKk9z&s=10"
+                        alt="LED Light"
+                    >
+                </div>
+                <h3>LED Room Light</h3>
+                <div class="price">Rs. 699</div>
+                <span class="old-price">Rs. 1,000</span>
+                <span class="discount">-30%</span>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+                <button class="add-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Customer Care</h3>
+                <p>Help Center</p>
+                <p>How to Buy</p>
+                <p>Returns & Refunds</p>
+                <p>Contact Us</p>
+            </div>
+            <div class="footer-box">
+                <h3>About Daraz</h3>
+                <p>About Us</p>
+                <p>Careers</p>
+                <p>Terms & Conditions</p>
+                <p>Privacy Policy</p>
+            </div>
+            <div class="footer-box">
+                <h3>Make Money</h3>
+                <p>Sell on Daraz</p>
+                <p>Affiliate Program</p>
+                <p>Become a Seller</p>
+            </div>
+            <div class="footer-box">
+                <h3>Follow Us</h3>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>YouTube</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Daraz Clone | Made for Educational Purpose</p>
+        </div>
+    </footer>
+    <script>
+        // Yh Function wysy hi banaya hy search option k liye yh sirf action show kryga k kiya hy k nhi
+        function searchProduct() {
+            var search = document.getElementById("searchInput").value;
+            if (search == "") {
+                alert("Please enter a product name.");
+            } else {
+                alert("You searched for: " + search);
+            }
+        }
+        /* YH AGAR LAGANA HY TOH LAGA LYNA NHI TOH REMOVE KRDYNA
+        // Yh jab koi product pr click kry ga usky liye hy
+        function productClicked(productName) {
+            alert("You selected: " + productName);
+        }
+       //Yh jab shop pr koi click kry ga
+        function shopNow() {
+            alert("Welcome to our shopping store!");
+        } 
+    </script>
+</body>
+</html>
